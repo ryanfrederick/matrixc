@@ -1,0 +1,10 @@
+#!/usr/bin/env bash
+# Launcher for matrixc: runs the app with its own virtual environment.
+DIR="$(cd "$(dirname "$(readlink -f "${BASH_SOURCE[0]}")")" && pwd)"
+if [ ! -x "$DIR/.venv/bin/python" ]; then
+  echo "matrixc is not installed yet. Run: $DIR/install.sh" >&2
+  exit 1
+fi
+# -P: don't let files in the current folder shadow modules; the current folder is
+# kept so relative paths in /upload work as expected.
+PYTHONPATH="$DIR${PYTHONPATH:+:$PYTHONPATH}" exec "$DIR/.venv/bin/python" -P -m matrixc_app "$@"
